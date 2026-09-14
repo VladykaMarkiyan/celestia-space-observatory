@@ -1,0 +1,26 @@
+{
+  "name": "celestia-space-observatory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Deep Space & Planetary Observatory with Keplerian orbit simulations, procedural cosmic audio synthesis, exoplanet catalog, and alien world biometrics.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "astronomy",
+    "space",
+    "observatory",
+    "exoplanets",
+    "web-audio-api",
+    "canvas",
+    "interactive"
+  ],
+  "author": "Markiyan Vladyka",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.4.2"
+  }
+}

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestia — Interactive Deep Space & Planetary Observatory</title>
+  <meta name="description" content="Explore real-world astrophysical data, Keplerian orbit dynamics, exoplanet habitability, procedural cosmic radio audio synthesis, and alien world biometrics.">
+  <meta name="theme-color" content="#060913">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Celestia — Interactive Deep Space & Planetary Observatory">
+  <meta property="og:description" content="Simulate planetary orbits, explore exoplanet atmospheres, calculate your age & weight on alien worlds, and listen to synthesized cosmic soundscapes.">
+  <meta property="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%2338bdf8%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%23060913%22/></svg>">
+</head>
+<body>
+
+  <!-- Starfield Canvas Engine -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Backdrop Glows -->
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="Celestia Observatory Home">
+        <div class="logo-orb"></div>
+        <span class="brand-title">CELESTIA<span>.IO</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <button class="nav-link-btn active" data-view-target="catalog" aria-selected="true">
+          Planetary Catalog
+        </button>
+        <button class="nav-link-btn" data-view-target="orbit" aria-selected="false">
+          Orbit Simulator
+        </button>
+        <button class="nav-link-btn" data-view-target="biometrics" aria-selected="false">
+          Alien Biometrics
+        </button>
+        <button class="nav-link-btn" data-view-target="deep-sky" aria-selected="false">
+          Deep Sky & JWST
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="favorites-counter-btn" id="filter-favorites-btn" title="View Bookmarked Worlds">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Saved</span>
+          <span class="badge-count" id="favorites-badge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Showcase Section -->
+    <section class="hero-section">
+      <div class="hero-pill-badge">
+        <span class="pulse-dot"></span>
+        Deep Space Telemetry &bull; Version 1.0 Online
+      </div>
+      <h1 class="hero-title">
+        The Living Atlas of <br><span class="gradient-text">Planetary Worlds & Deep Space</span>
+      </h1>
+      <p class="hero-lead">
+        Step beyond Earth's troposphere. Explore 16 meticulously cataloged celestial worlds, simulate real Keplerian orbital mechanics, calculate your alien biometrics, and listen to procedural cosmic radio waves.
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-primary" data-view-target="catalog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Explore 16 Celestial Worlds
+        </button>
+        <button class="btn btn-secondary" data-view-target="orbit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+          Launch Orbit Simulator
+        </button>
+      </div>
+
+      <!-- Quick Metrics Bar -->
+      <div class="hero-metrics-bar">
+        <div class="metric-item">
+          <span class="metric-val">16</span>
+          <span class="metric-label">Worlds Cataloged</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">30.0 AU</span>
+          <span class="metric-label">Observed Range</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">100%</span>
+          <span class="metric-label">Synthesized Audio</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-val">0.92</span>
+          <span class="metric-label">Max Exoplanet ESI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Space Audio Synthesizer Station -->
+    <section class="audio-dock-bar" aria-label="Cosmic Audio Synthesizer">
+      <div class="audio-meta-side">
+        <button class="audio-toggle-btn" id="global-audio-toggle" aria-label="Toggle Cosmic Soundscape">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+        <div class="audio-label-group">
+          <span class="audio-title">Cosmic Frequency Synthesizer</span>
+          <span class="audio-status" id="audio-status-label">Audio Paused (Click to stream)</span>
+        </div>
+      </div>
+
+      <div class="visualizer-wrapper">
+        <canvas id="audio-visualizer-canvas" width="300" height="42" aria-label="Audio Frequency Oscilloscope"></canvas>
+      </div>
+
+      <div class="audio-controls-group">
+        <select class="audio-select" id="audio-preset-select" aria-label="Synthesizer Sound Profile">
+          <option value="deep-space">Deep Space Drone (108Hz)</option>
+          <option value="solar-wind">Solar Wind Turbulence</option>
+          <option value="pulsar">Neutron Pulsar (1.4Hz)</option>
+          <option value="plasma-waves">Planetary Plasma Waves</option>
+        </select>
+
+        <div class="volume-control-wrapper" title="Synthesizer Volume">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <input type="range" class="volume-slider" id="audio-volume-slider" min="0" max="1" step="0.05" value="0.7" aria-label="Master Volume">
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Planetary & Exoplanet Catalog -->
+    <section class="view-section active-view" id="view-catalog">
+      <div class="section-header-block">
+        <span class="section-tag">Astrophysical Database</span>
+        <h2 class="section-title">Planetary & Exoplanet Archive</h2>
+        <p class="section-subtitle">
+          Query our curated index of inner terrestrial spheres, colossal gas giants, extreme scorched exoplanets, and habitable zone ocean candidates.
+        </p>
+      </div>
+
+      <!-- Catalog Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="filter-pills-row" role="tablist" aria-label="Filter Worlds by Classification">
+          <button class="filter-pill active" data-filter="all">All Worlds</button>
+          <button class="filter-pill" data-filter="terrestrial">Terrestrial</button>
+          <button class="filter-pill" data-filter="gas-giant">Gas Giants</button>
+          <button class="filter-pill" data-filter="ice-giant">Ice Giants</button>
+          <button class="filter-pill" data-filter="exoplanet">Exoplanets</button>
+          <button class="filter-pill" data-filter="extreme">Extreme Worlds</button>
+        </div>
+
+        <div class="search-box-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="catalog-search-input" placeholder="Search by name, atmosphere, discovery... (Press '/')" aria-label="Search worlds">
+          <button class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query">&times;</button>
+        </div>
+      </div>
+
+      <div class="catalog-status-bar">
+        <span id="catalog-results-count">16 celestial worlds found</span>
+        <span>Telemetry precision: High (J2000 Epoch)</span>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div class="celestial-grid" id="catalog-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: Keplerian Orbit Simulator -->
+    <section class="view-section" id="view-orbit">
+      <div class="section-header-block">
+        <span class="section-tag">Interactive Physics Engine</span>
+        <h2 class="section-title">Keplerian Orbital Dynamics Simulator</h2>
+        <p class="section-subtitle">
+          Real-time 2D orbital simulation governed by Kepler's Third Law (\(T^2 \propto a^3\)). Observe velocity shifts, circumplanetary habitable zones, and track individual celestial vectors.
+        </p>
+      </div>
+
+      <div class="orbit-layout-grid">
+        <div class="orbit-canvas-container">
+          <div class="orbit-toolbar">
+            <div class="orbit-controls-left">
+              <button class="btn btn-secondary" id="orbit-play-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                Pause
+              </button>
+              <div class="speed-buttons-group">
+                <button class="speed-btn" data-orbit-speed="0.2">0.2×</button>
+                <button class="speed-btn active" data-orbit-speed="1.0">1.0×</button>
+                <button class="speed-btn" data-orbit-speed="5.0">5.0×</button>
+                <button class="speed-btn" data-orbit-speed="20.0">20×</button>
+              </div>
+            </div>
+
+            <div class="orbit-toggles-right">
+              <label class="toggle-label">
+                <input type="checkbox" id="orbit-trails-toggle" checked>
+                <span>Orbital Trails</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="orbit-hz-toggle" checked>
+                <span>Habitable Zone</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-viewport">
+            <canvas id="orbit-canvas" width="800" height="520"></canvas>
+          </div>
+        </div>
+
+        <aside class="orbit-telemetry-sidebar">
+          <div class="telemetry-card">
+            <h3 class="telemetry-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+              Live Telemetry Lock
+            </h3>
+
+            <div class="telemetry-rows">
+              <div class="telemetry-row">
+                <span class="t-label">Locked Planet:</span>
+                <span class="t-val" id="telemetry-planet-name">Earth</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="t-label">True Anomaly (\(\theta\)):</span>
+                <span class="t-val" id="telemetry-angle">0°</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="t-label">Orbital Velocity:</span>
+                <span class="t-val" id="telemetry-velocity">29.78 km/s</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="t-label">Semi-Major Axis:</span>
+                <span class="t-val" id="telemetry-distance">1.00 AU (149.6M km)</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="t-label">Simulated Time:</span>
+                <span class="t-val" id="telemetry-days">0 Earth Days</span>
+              </div>
+            </div>
+
+            <select class="planet-quick-select" id="orbit-planet-select" aria-label="Select planet to focus">
+              <option value="mercury">Mercury</option>
+              <option value="venus">Venus</option>
+              <option value="earth" selected>Earth</option>
+              <option value="mars">Mars</option>
+              <option value="jupiter">Jupiter</option>
+              <option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option>
+              <option value="neptune">Neptune</option>
+            </select>
+          </div>
+
+          <div class="orbit-tips-box">
+            <strong>Simulation Insights:</strong> Notice how Mercury races at nearly 48 km/s around the Sun, completing an orbit in just 88 days, while Neptune glides serenely at 5.4 km/s, requiring 165 Earth years for a single revolution.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Alien World Biometrics Calculator -->
+    <section class="view-section" id="view-biometrics">
+      <div class="section-header-block">
+        <span class="section-tag">Astrophysical Biometrics</span>
+        <h2 class="section-title">Alien World Age & Weight Calculator</h2>
+        <p class="section-subtitle">
+          How old would you be on the rapid scorch of Mercury or the cryo-plains of Pluto? Enter your Earth vitals to calculate your true interplanetary age, weight, and vertical leap across the cosmos.
+        </p>
+      </div>
+
+      <div class="calculator-panel">
+        <div class="calc-inputs-row">
+          <div class="input-field-group">
+            <label for="calc-age-input">Your Earth Age (Years)</label>
+            <input type="number" id="calc-age-input" class="calc-input" value="25" min="1" max="130">
+          </div>
+
+          <div class="input-field-group">
+            <label for="calc-weight-input">Your Earth Weight</label>
+            <input type="number" id="calc-weight-input" class="calc-input" value="70" min="10" max="400">
+          </div>
+
+          <div class="input-field-group">
+            <label>Measurement Unit</label>
+            <div class="unit-switch-group">
+              <button class="unit-btn active" id="unit-kg-btn">Kilograms (kg)</button>
+              <button class="unit-btn" id="unit-lbs-btn">Pounds (lbs)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="biometrics-results-grid" id="biometrics-results-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 4: Deep Sky & James Webb Gallery -->
+    <section class="view-section" id="view-deep-sky">
+      <div class="section-header-block">
+        <span class="section-tag">Interstellar Vistas</span>
+        <h2 class="section-title">Deep-Sky Objects & Space Marvels</h2>
+        <p class="section-subtitle">
+          Peer millions of light-years past our solar system. Explore famous nebulae, colliding galaxies, and cosmic nurseries imaged by the James Webb and Hubble space telescopes.
+        </p>
+      </div>
+
+      <div class="deep-sky-grid" id="deep-sky-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <div class="section-header-block" style="margin-top: 3rem;">
+        <span class="section-tag">Celestial Almanac</span>
+        <h2 class="section-title">Upcoming Astronomical Events</h2>
+        <p class="section-subtitle">
+          Keep watch on the night sky with these upcoming planetary oppositions, annual meteor streams, and syzygy eclipses.
+        </p>
+      </div>
+
+      <div class="events-feed-grid" id="events-feed-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed Planet Dossier Modal -->
+  <div class="modal-overlay" id="dossier-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close-button" id="modal-close-btn" aria-label="Close dossier">&times;</button>
+      <div class="modal-content-container" id="modal-content-area">
+        <!-- Injected dynamically on Inspect -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo" style="font-size: 1.15rem;">
+          <div class="logo-orb" style="width: 24px; height: 24px;"></div>
+          <span>CELESTIA OBSERVATORY</span>
+        </div>
+        <p class="footer-copy">Curated astronomical data &bull; Designed & built with HTML5 Canvas, Web Audio API & CSS3.</p>
+      </div>
+
+      <div class="footer-shortcuts-help">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>Space</kbd> Toggle Audio</span>
+        <span><kbd>1-4</kbd> Switch Tabs</span>
+        <span><kbd>Esc</kbd> Close Modal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
