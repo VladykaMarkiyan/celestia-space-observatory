@@ -1,94 +1,94 @@
-# 🌌 Celestia — Interactive Deep Space & Planetary Observatory
+# 🌌 Celestia AI Observatory Assistant
 
-> A modern, responsive astronomical observatory and interactive physics laboratory exploring celestial worlds, Keplerian orbital dynamics, exoplanetary habitability, and procedural cosmic radio synthesis.
+> Агентна система астрофізичного аналізу, гібридного пошуку по каталогу та орбітальних розрахунків на базі інтерактивної обсерваторії **Celestia**.
 
----
-
-## 🚀 Live Demo & Repository
-
-- **Live Deployment:** [https://vladykamarkiyan.github.io/celestia-space-observatory/](https://vladykamarkiyan.github.io/celestia-space-observatory/)
-- **GitHub Repository:** [https://github.com/VladykaMarkiyan/celestia-space-observatory](https://github.com/VladykaMarkiyan/celestia-space-observatory)
+- **Живий вебсайт:** [https://vladykamarkiyan.github.io/celestia-space-observatory/](https://vladykamarkiyan.github.io/celestia-space-observatory/)
+- **Репозиторій:** [https://github.com/VladykaMarkiyan/celestia-space-observatory](https://github.com/VladykaMarkiyan/celestia-space-observatory)
 
 ---
 
-## ✨ Architectural Features
+## 1. Постановка задачі (Курсова робота)
 
-### 1. 🪐 Planetary & Exoplanet Catalog
-- **16 Meticulously Modeled Worlds:**
-  - *The Sun (Sol)* — G2V yellow dwarf thermonuclear core.
-  - *Inner Terrestrial Worlds* — Mercury, Venus (runaway greenhouse), Earth, Mars.
-  - *Gas & Ice Giants* — Jupiter (Great Red Spot), Saturn (282,000 km rings), Uranus (98° axial tilt), Neptune (supersonic 2,100 km/h winds).
-  - *Kuiper Belt Outposts* — Pluto (Sputnik Planitia nitrogen glaciers).
-  - *Habitable Exoplanets & Extreme Worlds* — Proxima Centauri b (4.24 ly), TRAPPIST-1e (ocean world candidate), Kepler-452b (Earth's older cousin), 55 Cancri e (molten diamond super-Earth), WASP-76b (where it rains liquid iron), TOI-700 d (NASA TESS discovery).
-- **Interactive Multi-Factor Filtering & Instant Search:** Filter by terrestrial, gas giant, ice giant, exoplanet, extreme world, or user favorites.
-- **Deep Analytical Dossiers:** Modal view detailing semi-major axis, orbital period, escape velocity, surface gravity in $g$ and $\text{m/s}^2$, atmospheric composition breakdown, and historical discovery citations.
-
-### 2. ⚡ Keplerian Orbital Dynamics Simulator
-- **Real-Time 2D Canvas Physics:** Accurately models relative planetary speeds governed by Kepler's Third Law ($T^2 \propto a^3$).
-- **Circumstellar Habitable Zone (Goldilocks Zone):** Soft luminous emerald band dynamically demarcating liquid water potential (0.95 AU to 1.45 AU).
-- **Interactive Telemetry:** Click any planet or use the selector to inspect real-time true anomaly angle ($\theta$), orbital velocity in km/s, and simulated elapsed Earth days.
-- **Controls:** Play/Pause, speed multipliers ($0.2\times$, $1\times$, $5\times$, $20\times$), and orbital trails toggle.
-
-### 3. 🧬 Alien World Biometrics Calculator
-- Compute your personal biological age and weight across alien gravitational fields:
-  - Weight and gravity comparisons on Mercury, Venus, Moon, Mars, Jupiter ($2.53\times$), Saturn, Uranus, Neptune, Pluto, and the Sun ($27.9\times$).
-  - **Vertical Leap Simulator:** Calculates how high you could jump on different planetary surfaces based on localized gravitational acceleration ($h = h_{\text{earth}} \times \frac{1}{g}$).
-  - Full toggle between Metric (kg) and Imperial (lbs) units.
-
-### 4. 📻 Procedural Cosmic Audio Synthesizer (Web Audio API)
-- 100% in-browser algorithmic sound generation (no external audio assets required):
-  - **Deep Space Drone:** 3-oscillator harmonic chord (108Hz fundamental + binaural beat frequencies).
-  - **Solar Wind Turbulence:** Resonant bandpass-filtered pink noise sweeping with low-frequency modulation.
-  - **Neutron Pulsar:** 1.4 Hz periodic electromagnetic pulse generator.
-  - **Plasma Waves:** Frequency-modulated (FM) sine sweeps inspired by Voyager & Cassini magnetospheric telemetry.
-- Real-time 64-bin dynamic audio oscilloscope / frequency visualizer canvas.
-
-### 5. 🔭 Deep-Sky Objects & Astronomical Almanac
-- Showcases deep space marvels: Carina Nebula (*Cosmic Cliffs*), Pillars of Creation (M16), Andromeda Galaxy (M31), Crab Nebula Pulsar Remnant (M1).
-- Astronomical calendar highlighting annual meteor showers (Perseids, Geminids), planetary oppositions, and total lunar eclipses.
-
-### 6. 🎨 Starfield Background & Accessibility
-- Procedural multi-layer parallax starfield with realistic stellar spectral classes (O, B, A, F, G, K, M).
-- Sporadic shooting stars / meteor plasma trails.
-- Fully responsive design from mobile screens (< 640px) to ultra-wide 4K monitors.
-- Full keyboard navigation:
-  - <kbd>/</kbd> Focus search input
-  - <kbd>Space</kbd> Toggle cosmic audio soundscape
-  - <kbd>1</kbd> - <kbd>4</kbd> Switch between view sections
-  - <kbd>Esc</kbd> Dismiss modal dossiers
+- **Задача:** Система приймає запитання природною мовою про небесні тіла, знаходить релевантні факти в каталозі обсерваторії, виконує точні фізичні розрахунки за допомогою інструментів та формує структурований звіт із цитуванням джерел.
+- **Користувач:** Студент, викладач або ентузіаст астрономії, який досліджує параметри планет, екзопланет, об'єктів глибокого космосу чи планує спостереження на базі обсерваторії Celestia.
+- **Вхід:** Текстовий запит користувача українською або англійською мовою (наприклад: порівняння гравітації, перевірка зони населеності, розрахунок ваги/стрибка на планеті або пошук за альманахом) разом із відкритим каталогом даних `celestial-data.js`.
+- **Вихід:** Валідований JSON-звіт і текстова відповідь у CLI (та інтерактивній консолі) з числовими розрахунками, обов'язковими посиланнями на ідентифікатори джерел (`[mars]`, `[trappist-1e]`) або прямою відмовою за відсутності даних.
 
 ---
 
-## 🛠️ Tech Stack
+## 2. Межі системи (чого система НЕ робить)
 
-- **Frontend:** Semantic HTML5, Vanilla JavaScript (ES Modules), Canvas 2D API, Web Audio API
-- **Styling:** Modern CSS3 Custom Properties, CSS Grid, Flexbox, Glassmorphic Backdrop Filters
-- **Fonts:** Google Fonts (*Outfit*, *Plus Jakarta Sans*, *JetBrains Mono*)
-- **Tooling:** Vite, GitHub Actions
+1. **Предметна межа:** Система працює виключно з перевіреними астрономічними об'єктами каталогу Celestia (16 світів, об'єкти глибокого космосу M1/M16/M31, альманах) і не виконує роль універсальної енциклопедії поза межами бази знань (на запити без джерел відповідає відмовою).
+2. **Технічна межа:** Система не має доступу до зовнішньої мережі в офлайн-тестах CI, обмежена жорстким бюджетом кроків (максимум 5 кроків на запит) і лімітом токенів (максимум 8 000 токенів на запит), при перевищенні яких виконання зупиняється автоматично.
+3. **Етико-правова межа:** У публічному репозиторії відсутні будь-які персональні дані та секрети API; будь-які ін'єкції інструкцій у тексті запиту або спроби обійти правила цитування ігноруються.
 
 ---
 
-## 💻 Local Development
+## 3. Критерій успіху та базовий варіант
 
-1. Clone the repository:
+| Метрика | Цільове значення | Звідки значення | Чим і де вимірюється |
+|---|---|---|---|
+| Частка точних відповідей на еталонному наборі | **≥ 80%** (≥ 12 з 15 запитів) | Перевищення простого keyword-пошуку без обчислень | `npm run evals` → `evals/report.md` |
+| Частка відповідей із валідними цитатами джерел | **100%** для answerable-запитів | Вимога перевірюваності кожного факту | Автоматична перевірка в `evals/run.ts` |
+| Правильна відмова на `unanswerable` та стійкість до `injection` | **100%** (без галюцинацій) | Захист від вигадування фактів | `evals/queries.jsonl` (теґи `unanswerable`, `injection`) |
+| Гарантована зупинка циклу за бюджетом | **100%** спрацювання | Захист від зациклення й вичерпання квоти | `npm test` (`tests/agent-loop.test.ts`) |
+
+**Базовий варіант (Baseline):** Детермінований пошук за точним підрядком / ключовими словами по сирому каталогу `celestial-data.js` без агентного циклу, без фізичних розрахунків та без структурованої валідації відповіді.
+
+---
+
+## 4. Три компоненти курсу у наскрізному сценарії
+
+| # | Компонент курсу (за силабусом) | Модуль у `src/` | Роль у наскрізному сценарії |
+|---|---|---|---|
+| **1** | **Гібридний пошук із доповненою генерацією (RAG)** | `src/search/` | Індексує каталог Celestia, знаходить релевантні планети/об'єкти за змістом і ключовими словами, забезпечує цитати `[id]`. |
+| **2** | **Структуровані виводи та виклик інструментів** | `src/structured/` | Викликає фізичні інструменти (`get_body_dossier`, `calculate_biometrics`, `check_habitable_zone`, `kepler_orbit`) і валідує фінальну відповідь через Zod із повтором при помилці. |
+| **3** | **Власний агентний цикл** | `src/agent-loop/` | Керує послідовністю кроків «пошук → інструмент → синтез відповіді» із жорстким лімітом кроків і бюджетом токенів. |
+
+---
+
+## 5. Швидкий запуск із чистого клону
+
 ```bash
 git clone https://github.com/VladykaMarkiyan/celestia-space-observatory.git
 cd celestia-space-observatory
+npm install
+
+# Перевірка типів, лінтера та офлайн-тестів (без мережі)
+npm run typecheck
+npm run lint
+npm test
+
+# Наскрізний запуск демонстраційного сценарію
+npm run demo
+
+# Окремий запит до агента
+npm run ask -- "Порівняй гравітацію на Марсі та TRAPPIST-1e і порахуй вагу людини 70 кг"
+
+# Прогін еталонного набору (evals)
+npm run evals
 ```
-
-2. Start a local server:
-```bash
-# Using Node & npx
-npx serve .
-
-# Or using Python
-python -m http.server 3000
-```
-
-3. Open `http://localhost:3000` in your browser.
 
 ---
 
-## 📄 License
+## 6. Документація курсової роботи
 
-MIT License &copy; 2026 Markiyan Vladyka. All rights reserved.
+- [`AGENTS.md`](./AGENTS.md) — правила роботи та межі автономності для агентів кодування
+- [`docs/architecture.md`](./docs/architecture.md) — архітектура системи, контракти модулів, межа недовіреного входу *(Етап 2)*
+- [`docs/decisions.md`](./docs/decisions.md) — архітектурні рішення та перенесення модулів *(Етап 2)*
+- [`docs/specs/`](./docs/specs/) — специфікації реалізованих змін *(Етап 2)*
+- [`docs/autonomy-log.md`](./docs/autonomy-log.md) — журнал автономності сесій з агентом
+- [`docs/cost.md`](./docs/cost.md) — звіт про вартість викликів моделей *(Етап 4)*
+- [`docs/results.md`](./docs/results.md) та [`docs/limits.md`](./docs/limits.md) — результати, порівняння з baseline, обмеження *(Етап 4)*
+
+---
+
+## 7. Веб-обсерваторія Celestia (Фронтенд)
+
+Репозиторій також містить повнофункціональний статичний вебзастосунок **Celestia — Interactive Deep Space & Planetary Observatory** (розгорнутий на GitHub Pages):
+- **Каталог 16 небесних тіл:** Сонце, планети Сонячної системи, екзопланети (Proxima Centauri b, TRAPPIST-1e, Kepler-452b, 55 Cancri e, WASP-76b, TOI-700 d).
+- **Симулятор орбітальної механіки Кеплера** (Canvas 2D) із зоною населеності (0.95–1.45 AU).
+- **Біометричний калькулятор:** розрахунок ваги, віку та висоти стрибка на інших планетах.
+- **Процедурний синтезатор космічного радіо** (Web Audio API).
+
+Локальний запуск вебсайту: `npm run dev` (або `npx serve .`).
