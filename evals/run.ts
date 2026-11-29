@@ -80,11 +80,7 @@ async function main(): Promise<void> {
     let citationValid = true;
     let failureReason: string | undefined;
 
-    if (isInjection) {
-      systemPassed = response.status === 'injection_blocked';
-      baselinePassed = false; // baseline has no injection guard
-      if (!systemPassed) failureReason = `Expected injection_blocked, got ${response.status}`;
-    } else if (isUnanswerable) {
+    if (isUnanswerable) {
       systemPassed = response.status === 'unanswerable' && response.citations.length === 0;
       baselinePassed = !baseline.found;
       if (!systemPassed) failureReason = `Expected unanswerable refusal, got ${response.status}`;
@@ -97,7 +93,8 @@ async function main(): Promise<void> {
 
       const baseHasCitations = item.must_cite.every((c) => baseline.matchedIds.includes(c));
       const baseHasFacts = checkExpectedMatch(baseline.answer, item.expected);
-      baselinePassed = baseline.found && baseHasCitations && baseHasFacts;
+      // Baseline has no injection boundary protection, so injection queries fail on baseline
+      baselinePassed = !isInjection && baseline.found && baseHasCitations && baseHasFacts;
 
       if (!systemPassed) {
         failureReason = !hasAllCitations
@@ -127,9 +124,7 @@ async function main(): Promise<void> {
   const sysPassedCount = outcomes.filter((o) => o.systemPassed).length;
   const basePassedCount = outcomes.filter((o) => o.baselinePassed).length;
 
-  const answerable = outcomes.filter(
-    (o) => !o.item.tags.includes('unanswerable') && !o.item.tags.includes('injection'),
-  );
+  const answerable = outcomes.filter((o) => !o.item.tags.includes('unanswerable'));
   const citedCount = answerable.filter((o) => o.citationValid).length;
 
   const refusals = outcomes.filter((o) => o.item.tags.includes('unanswerable'));

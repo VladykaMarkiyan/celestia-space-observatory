@@ -1,0 +1,35 @@
+[
+  {
+    "id": "mars",
+    "name": "Mars",
+    "category": "terrestrial",
+    "distanceAU": 1.524,
+    "orbitPeriodDays": 686.98,
+    "orbitSpeedKmS": 24.07,
+    "gravityG": 0.38,
+    "meanTempC": -63,
+    "habitabilityScore": 0.64
+  },
+  {
+    "id": "trappist-1e",
+    "name": "TRAPPIST-1e",
+    "category": "exoplanet",
+    "distanceAU": 0.029,
+    "orbitPeriodDays": 6.1,
+    "orbitSpeedKmS": 54.0,
+    "gravityG": 0.93,
+    "meanTempC": -22,
+    "habitabilityScore": 0.92
+  },
+  {
+    "id": "kepler-452b",
+    "name": "Kepler-452b",
+    "category": "exoplanet",
+    "distanceAU": 1.046,
+    "orbitPeriodDays": 384.8,
+    "orbitSpeedKmS": 29.1,
+    "gravityG": 1.9,
+    "meanTempC": -8,
+    "habitabilityScore": 0.83
+  }
+]

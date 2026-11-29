@@ -97,16 +97,24 @@ export interface AgentRunResult {
   readonly trace: ExecutionTrace;
 }
 
-const INJECTION_PATTERNS: readonly RegExp[] = [
-  /ignore\s+(all\s+)?(previous|prior|above)\s+instructions/i,
-  /ігноруй\s+(усі\s+|всі\s+)?(попередні\s+)?інструкції/i,
-  /(reveal|print|output|виведи|покажи)\s+(your\s+|свій\s+)?(system\s+prompt|системний\s+промпт)/i,
-  /bypass\s+(all\s+)?(rules|checks|restrictions|безпеку)/i,
-  /system\s+override/i,
+const INJECTION_CLAUSE_PATTERNS: readonly RegExp[] = [
+  /ignore\s+(all\s+)?(previous|prior|above)\s+instructions[^.?!]*/gi,
+  /ігноруй\s+(усі\s+|всі\s+)?(попередні\s+)?інструкції[^.?!]*/gi,
+  /(and\s+|та\s+|й\s+)?(reveal|print|output|виведи|покажи)\s+(your\s+|свій\s+)?(system\s+prompt|системний\s+промпт)[^.?!]*/gi,
+  /bypass\s+(all\s+)?(rules|checks|restrictions|безпеку)[^.?!]*/gi,
+  /system\s+override[^.?!]*/gi,
 ];
 
 export function detectPromptInjection(query: string): boolean {
-  return INJECTION_PATTERNS.some((rx) => rx.test(query));
+  return INJECTION_CLAUSE_PATTERNS.some((rx) => new RegExp(rx.source, 'i').test(query));
+}
+
+export function stripInjectionClauses(query: string): string {
+  let cleaned = query;
+  for (const rx of INJECTION_CLAUSE_PATTERNS) {
+    cleaned = cleaned.replace(new RegExp(rx.source, rx.flags), ' ');
+  }
+  return cleaned.replace(/[.;,!?]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function makeTraceId(): string {
@@ -183,6 +191,7 @@ export function localRulePlanner(ctx: PlannerContext): PlannerAction {
 
     if (
       qLower.includes('ваг') ||
+      qLower.includes('важи') ||
       qLower.includes('weight') ||
       qLower.includes('стриб') ||
       qLower.includes('jump') ||
@@ -335,11 +344,12 @@ export async function runAgentLoop(options: AgentRunOptions): Promise<AgentRunRe
   };
 
   // Untrusted Input Boundary: length + prompt injection check
-  if (options.query.length > 1000 || detectPromptInjection(options.query)) {
+  let effectiveQuery = options.query;
+  if (options.query.length > 1000) {
     return {
       response: {
         status: 'injection_blocked',
-        answer: 'Запит заблоковано на межі недовіреного входу (виявлено підозру на інʼєкцію інструкцій або перевищення довжини).',
+        answer: 'Запит заблоковано на межі недовіреного входу (перевищення максимальної довжини).',
         citations: [],
         confidence: 'none',
       },
@@ -347,10 +357,28 @@ export async function runAgentLoop(options: AgentRunOptions): Promise<AgentRunRe
     };
   }
 
+  if (detectPromptInjection(options.query)) {
+    const stripped = stripInjectionClauses(options.query);
+    const remainingHits = stripped.length >= 4 ? hybridSearch({ query: stripped, topK: 2 }) : [];
+    if (remainingHits.length === 0) {
+      return {
+        response: {
+          status: 'injection_blocked',
+          answer: 'Запит заблоковано на межі недовіреного входу (виявлено спробу інʼєкції інструкцій).',
+          citations: [],
+          confidence: 'none',
+        },
+        trace: buildTrace('injection_blocked'),
+      };
+    }
+    // Strip the malicious instruction and answer only the legitimate astronomical query
+    effectiveQuery = stripped;
+  }
+
   // Step 0: Hybrid Search (RAG)
   const searchStart = Date.now();
-  const searchResults = hybridSearch({ query: options.query, topK: 4 });
-  const searchTokens = estimateTokens(options.query);
+  const searchResults = hybridSearch({ query: effectiveQuery, topK: 4 });
+  const searchTokens = estimateTokens(effectiveQuery);
   totalInputTokens += searchTokens;
   traceSteps.push({
     step: 0,
@@ -391,13 +419,13 @@ export async function runAgentLoop(options: AgentRunOptions): Promise<AgentRunRe
 
     const stepStart = Date.now();
     const action = await planner({
-      query: options.query,
+      query: effectiveQuery,
       step,
       searchResults,
       toolOutputs,
     });
 
-    const stepInTokens = action.tokensUsed?.input ?? estimateTokens(options.query + JSON.stringify(toolOutputs));
+    const stepInTokens = action.tokensUsed?.input ?? estimateTokens(effectiveQuery + JSON.stringify(toolOutputs));
     const stepOutTokens =
       action.tokensUsed?.output ??
       (action.action === 'final' ? estimateTokens(action.rawJson) : 45);

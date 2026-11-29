@@ -24,6 +24,7 @@ export interface SearchResult {
 const UA_TO_EN_ASTRO: Record<string, string[]> = {
   сонце: ['sun', 'sol', 'star'],
   сонці: ['sun', 'sol', 'star'],
+  сонця: ['sun', 'sol', 'star'],
   меркурій: ['mercury'],
   меркурії: ['mercury'],
   венера: ['venus', 'greenhouse'],
