@@ -8,6 +8,7 @@ export default tseslint.config(
     ignores: [
       'node_modules/**',
       'dist/**',
+      'ai-assistant.js',
       'app.js',
       'audio-synthesizer.js',
       'celestial-data.js',

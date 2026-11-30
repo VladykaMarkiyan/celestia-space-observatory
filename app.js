@@ -6,6 +6,7 @@ import { CELESTIAL_BODIES, DEEP_SKY_OBJECTS, ASTRONOMICAL_EVENTS } from './celes
 import { Starfield } from './starfield.js';
 import { OrbitSimulator } from './orbit-simulator.js';
 import { CosmicAudioSynthesizer } from './audio-synthesizer.js';
+import { runBrowserAgent } from './ai-assistant.js';
 
 class CelestiaApp {
   constructor() {
@@ -42,6 +43,7 @@ class CelestiaApp {
     this.setupAudioControls();
     this.setupDeepSkyGallery();
     this.setupEventsFeed();
+    this.setupAiAssistant();
     this.setupModal();
     this.setupKeyboardShortcuts();
 
@@ -753,6 +755,133 @@ class CelestiaApp {
         <p class="event-desc">${ev.description}</p>
       </div>
     `).join('');
+  }
+
+  setupAiAssistant() {
+    const form = document.getElementById('ai-query-form');
+    const input = document.getElementById('ai-query-input');
+    const container = document.getElementById('ai-result-container');
+    if (!form || !input || !container) return;
+
+    const executeQuery = (q) => {
+      if (!q.trim()) return;
+      const result = runBrowserAgent(q);
+      const { response, trace, baseline } = result;
+
+      const statusColors = {
+        answered: '#10b981',
+        unanswerable: '#f59e0b',
+        injection_blocked: '#f43f5e',
+        budget_exceeded: '#f43f5e',
+      };
+      const badgeColor = statusColors[response.status] || '#38bdf8';
+
+      const citationsHtml =
+        response.citations && response.citations.length > 0
+          ? response.citations
+              .map(
+                (cid) =>
+                  `<button type="button" class="ai-citation-chip" data-cite-id="${cid}" title="Відкрити досьє [${cid}]">[${cid}]</button>`,
+              )
+              .join(' ')
+          : '<span class="text-muted">немає (відмова / заблоковано)</span>';
+
+      const calcHtml = response.calculations
+        ? `<div class="ai-calc-box">
+             <div class="section-micro-title">Компонент 2 · Точні фізичні розрахунки (Structured Tools & Zod)</div>
+             <div class="ai-calc-grid">
+               ${Object.entries(response.calculations)
+                 .map(
+                   ([k, v]) =>
+                     `<div class="ai-calc-item"><span class="ai-calc-key">${k}:</span> <span class="ai-calc-val">${v}</span></div>`,
+                 )
+                 .join('')}
+             </div>
+           </div>`
+        : '';
+
+      const stepsHtml = trace.steps
+        .map(
+          (s) =>
+            `<div class="ai-trace-step">
+               <span class="ai-step-num">Крок ${s.step}</span>
+               <span class="ai-step-action">${s.action}${s.toolName ? ` (${s.toolName})` : ''}</span>
+               <span class="ai-step-summary">${s.summary}</span>
+               <span class="ai-step-tok">${s.tokens} tok</span>
+             </div>`,
+        )
+        .join('');
+
+      container.innerHTML = `
+        <div class="ai-response-panel">
+          <div class="ai-status-header">
+            <div class="ai-status-badges">
+              <span class="ai-status-pill" style="border-color:${badgeColor};color:${badgeColor};">
+                Status: ${response.status.toUpperCase()}
+              </span>
+              <span class="ai-status-pill">Confidence: ${response.confidence}</span>
+              <span class="ai-status-pill">Stop: ${trace.stopReason}</span>
+            </div>
+            <div class="ai-budget-meter">
+              Бюджет: <strong>${trace.steps.length}/${trace.maxSteps} кроків</strong> &bull;
+              <strong>${trace.totalTokens}/${trace.maxTokens} токенів</strong> &bull;
+              <strong>${trace.durationMs} мс</strong> &bull;
+              <strong>$0.00</strong>
+            </div>
+          </div>
+
+          <div class="ai-answer-body">
+            <div class="section-micro-title">Відповідь Агента</div>
+            <p class="ai-answer-text">${response.answer}</p>
+            <div class="ai-citations-row">
+              <strong>Компонент 1 · Цитати джерел (Hybrid RAG):</strong> ${citationsHtml}
+            </div>
+          </div>
+
+          ${calcHtml}
+
+          <div class="ai-baseline-compare">
+            <strong>Порівняння з Базовим варіантом (Baseline Keyword Search):</strong>
+            found=<code>${baseline.found}</code>, matchedIds=<code>[${baseline.matchedIds.join(', ')}]</code>
+            ${!baseline.found && response.status === 'answered' ? ' <span style="color:#10b981;">(Агент знайшов відповідь там, де Baseline не впорався!)</span>' : ''}
+            ${baseline.found && response.status === 'injection_blocked' ? ' <span style="color:#10b981;">(Агент заблокував атаку, яку Baseline пропустив!)</span>' : ''}
+          </div>
+
+          <div class="ai-trace-box">
+            <div class="section-micro-title">Компонент 3 · Траса Власного Агентного Циклу (ExecutionTrace)</div>
+            ${stepsHtml || '<div class="ai-trace-step">Цикл зупинено на Крок 0 (Untrusted Input Boundary) — 0 токенів витрачено.</div>'}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('.ai-citation-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-cite-id');
+          const body = this.bodies.find((b) => b.id === cid);
+          if (body) {
+            this.openModal(body);
+          }
+        });
+      });
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      executeQuery(input.value);
+    });
+
+    document.querySelectorAll('.ai-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-ai-query');
+        if (q) {
+          input.value = q;
+          executeQuery(q);
+        }
+      });
+    });
+
+    // Run default query on load
+    executeQuery(input.value);
   }
 
   // Global Keyboard Shortcuts
